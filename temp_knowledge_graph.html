@@ -1,0 +1,155 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 500px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#1E6F5C", "id": "\u9ebb\u674f\u77f3\u7518\u6c64", "label": "\u9ebb\u674f\u77f3\u7518\u6c64", "shape": "dot", "title": "\u9ebb\u674f\u77f3\u7518\u6c64"}, {"color": "#FFB347", "id": "\u7518\u8349", "label": "\u7518\u8349", "shape": "dot", "title": "\u7518\u8349"}, {"color": "#FFB347", "id": "\u77f3\u818f", "label": "\u77f3\u818f", "shape": "dot", "title": "\u77f3\u818f"}, {"color": "#FFB347", "id": "\u674f\u4ec1", "label": "\u674f\u4ec1", "shape": "dot", "title": "\u674f\u4ec1"}, {"color": "#FFB347", "id": "\u9ebb\u9ec4", "label": "\u9ebb\u9ec4", "shape": "dot", "title": "\u9ebb\u9ec4"}, {"color": "#1E6F5C", "id": "\u516d\u541b\u5b50\u6c64", "label": "\u516d\u541b\u5b50\u6c64", "shape": "dot", "title": "\u516d\u541b\u5b50\u6c64"}, {"color": "#FFB347", "id": "\u534a\u590f", "label": "\u534a\u590f", "shape": "dot", "title": "\u534a\u590f"}, {"color": "#FFB347", "id": "\u9648\u76ae", "label": "\u9648\u76ae", "shape": "dot", "title": "\u9648\u76ae"}, {"color": "#FFB347", "id": "\u832f\u82d3", "label": "\u832f\u82d3", "shape": "dot", "title": "\u832f\u82d3"}, {"color": "#FFB347", "id": "\u767d\u672f", "label": "\u767d\u672f", "shape": "dot", "title": "\u767d\u672f"}, {"color": "#FFB347", "id": "\u4eba\u53c2", "label": "\u4eba\u53c2", "shape": "dot", "title": "\u4eba\u53c2"}, {"color": "#1E6F5C", "id": "\u5c0f\u67f4\u80e1\u6c64", "label": "\u5c0f\u67f4\u80e1\u6c64", "shape": "dot", "title": "\u5c0f\u67f4\u80e1\u6c64"}, {"color": "#FFB347", "id": "\u5927\u67a3", "label": "\u5927\u67a3", "shape": "dot", "title": "\u5927\u67a3"}, {"color": "#FFB347", "id": "\u67f4\u80e1", "label": "\u67f4\u80e1", "shape": "dot", "title": "\u67f4\u80e1"}, {"color": "#FFB347", "id": "\u9ec4\u82a9", "label": "\u9ec4\u82a9", "shape": "dot", "title": "\u9ec4\u82a9"}, {"color": "#FFB347", "id": "\u751f\u59dc", "label": "\u751f\u59dc", "shape": "dot", "title": "\u751f\u59dc"}, {"color": "#1E6F5C", "id": "\u4e8c\u9648\u6c64", "label": "\u4e8c\u9648\u6c64", "shape": "dot", "title": "\u4e8c\u9648\u6c64"}, {"color": "#1E6F5C", "id": "\u94f6\u7fd8\u6563", "label": "\u94f6\u7fd8\u6563", "shape": "dot", "title": "\u94f6\u7fd8\u6563"}, {"color": "#FFB347", "id": "\u6854\u6897", "label": "\u6854\u6897", "shape": "dot", "title": "\u6854\u6897"}, {"color": "#FFB347", "id": "\u6de1\u8c46\u8c49", "label": "\u6de1\u8c46\u8c49", "shape": "dot", "title": "\u6de1\u8c46\u8c49"}, {"color": "#FFB347", "id": "\u8346\u82a5", "label": "\u8346\u82a5", "shape": "dot", "title": "\u8346\u82a5"}, {"color": "#FFB347", "id": "\u725b\u84a1\u5b50", "label": "\u725b\u84a1\u5b50", "shape": "dot", "title": "\u725b\u84a1\u5b50"}, {"color": "#FFB347", "id": "\u8584\u8377", "label": "\u8584\u8377", "shape": "dot", "title": "\u8584\u8377"}, {"color": "#FFB347", "id": "\u8fde\u7fd8", "label": "\u8fde\u7fd8", "shape": "dot", "title": "\u8fde\u7fd8"}, {"color": "#FFB347", "id": "\u94f6\u82b1", "label": "\u94f6\u82b1", "shape": "dot", "title": "\u94f6\u82b1"}, {"color": "#1E6F5C", "id": "\u6b62\u55fd\u6563", "label": "\u6b62\u55fd\u6563", "shape": "dot", "title": "\u6b62\u55fd\u6563"}, {"color": "#FFB347", "id": "\u767d\u524d", "label": "\u767d\u524d", "shape": "dot", "title": "\u767d\u524d"}, {"color": "#FFB347", "id": "\u767e\u90e8", "label": "\u767e\u90e8", "shape": "dot", "title": "\u767e\u90e8"}, {"color": "#FFB347", "id": "\u7d2b\u83c0", "label": "\u7d2b\u83c0", "shape": "dot", "title": "\u7d2b\u83c0"}, {"color": "#1E6F5C", "id": "\u751f\u8109\u6563", "label": "\u751f\u8109\u6563", "shape": "dot", "title": "\u751f\u8109\u6563"}, {"color": "#FFB347", "id": "\u4e94\u5473\u5b50", "label": "\u4e94\u5473\u5b50", "shape": "dot", "title": "\u4e94\u5473\u5b50"}, {"color": "#FFB347", "id": "\u9ea6\u51ac", "label": "\u9ea6\u51ac", "shape": "dot", "title": "\u9ea6\u51ac"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "\u9ebb\u674f\u77f3\u7518\u6c64", "to": "\u7518\u8349"}, {"arrows": "to", "from": "\u9ebb\u674f\u77f3\u7518\u6c64", "to": "\u77f3\u818f"}, {"arrows": "to", "from": "\u9ebb\u674f\u77f3\u7518\u6c64", "to": "\u674f\u4ec1"}, {"arrows": "to", "from": "\u9ebb\u674f\u77f3\u7518\u6c64", "to": "\u9ebb\u9ec4"}, {"arrows": "to", "from": "\u516d\u541b\u5b50\u6c64", "to": "\u534a\u590f"}, {"arrows": "to", "from": "\u516d\u541b\u5b50\u6c64", "to": "\u9648\u76ae"}, {"arrows": "to", "from": "\u516d\u541b\u5b50\u6c64", "to": "\u832f\u82d3"}, {"arrows": "to", "from": "\u516d\u541b\u5b50\u6c64", "to": "\u767d\u672f"}, {"arrows": "to", "from": "\u516d\u541b\u5b50\u6c64", "to": "\u4eba\u53c2"}, {"arrows": "to", "from": "\u5c0f\u67f4\u80e1\u6c64", "to": "\u5927\u67a3"}, {"arrows": "to", "from": "\u5c0f\u67f4\u80e1\u6c64", "to": "\u67f4\u80e1"}, {"arrows": "to", "from": "\u5c0f\u67f4\u80e1\u6c64", "to": "\u9ec4\u82a9"}, {"arrows": "to", "from": "\u5c0f\u67f4\u80e1\u6c64", "to": "\u751f\u59dc"}, {"arrows": "to", "from": "\u5c0f\u67f4\u80e1\u6c64", "to": "\u7518\u8349"}, {"arrows": "to", "from": "\u5c0f\u67f4\u80e1\u6c64", "to": "\u4eba\u53c2"}, {"arrows": "to", "from": "\u5c0f\u67f4\u80e1\u6c64", "to": "\u534a\u590f"}, {"arrows": "to", "from": "\u4e8c\u9648\u6c64", "to": "\u7518\u8349"}, {"arrows": "to", "from": "\u4e8c\u9648\u6c64", "to": "\u832f\u82d3"}, {"arrows": "to", "from": "\u4e8c\u9648\u6c64", "to": "\u9648\u76ae"}, {"arrows": "to", "from": "\u4e8c\u9648\u6c64", "to": "\u534a\u590f"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u6854\u6897"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u7518\u8349"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u6de1\u8c46\u8c49"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u8346\u82a5"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u8346\u82a5"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u8346\u82a5"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u725b\u84a1\u5b50"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u8584\u8377"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u8fde\u7fd8"}, {"arrows": "to", "from": "\u94f6\u7fd8\u6563", "to": "\u94f6\u82b1"}, {"arrows": "to", "from": "\u6b62\u55fd\u6563", "to": "\u9648\u76ae"}, {"arrows": "to", "from": "\u6b62\u55fd\u6563", "to": "\u7518\u8349"}, {"arrows": "to", "from": "\u6b62\u55fd\u6563", "to": "\u767d\u524d"}, {"arrows": "to", "from": "\u6b62\u55fd\u6563", "to": "\u767e\u90e8"}, {"arrows": "to", "from": "\u6b62\u55fd\u6563", "to": "\u7d2b\u83c0"}, {"arrows": "to", "from": "\u6b62\u55fd\u6563", "to": "\u8346\u82a5"}, {"arrows": "to", "from": "\u6b62\u55fd\u6563", "to": "\u6854\u6897"}, {"arrows": "to", "from": "\u751f\u8109\u6563", "to": "\u4e94\u5473\u5b50"}, {"arrows": "to", "from": "\u751f\u8109\u6563", "to": "\u9ea6\u51ac"}, {"arrows": "to", "from": "\u751f\u8109\u6563", "to": "\u4eba\u53c2"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {
+    "configure": {
+        "enabled": false
+    },
+    "edges": {
+        "color": {
+            "inherit": true
+        },
+        "smooth": {
+            "enabled": true,
+            "type": "dynamic"
+        }
+    },
+    "interaction": {
+        "dragNodes": true,
+        "hideEdgesOnDrag": false,
+        "hideNodesOnDrag": false
+    },
+    "physics": {
+        "enabled": true,
+        "stabilization": {
+            "enabled": true,
+            "fit": true,
+            "iterations": 1000,
+            "onlyDynamicEdges": false,
+            "updateInterval": 50
+        }
+    }
+};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
